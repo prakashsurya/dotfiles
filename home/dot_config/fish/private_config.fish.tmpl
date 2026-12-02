@@ -25,6 +25,12 @@ if command -q pyenv
     pyenv init - fish | source
 end
 
+# fnm — manages Node.js versions; the apt nodejs package is too old for
+# some CLIs. Puts the default version (fnm default) on PATH.
+if command -q fnm
+    fnm env --shell fish | source
+end
+
 if status is-interactive
     alias c="clear"
     alias claude="claude --dangerously-skip-permissions"
